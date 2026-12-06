@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ED or OR? Talk Slides</title>
+<title>When Should We Intubate? Slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -17,7 +17,8 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--display);fo
 .wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.hero{padding-block:64px 32px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}
+.banner{display:block;width:100%;height:auto;border-radius:0 0 20px 20px}
+.hero{padding-block:36px 32px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}
 .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1{font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0;text-wrap:balance}
 .who{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
@@ -46,16 +47,17 @@ footer{font-size:13px;color:var(--dim);padding-block:0 32px}
 </head>
 <body>
 <div class="wrap">
+  <img class="banner" src="banner.jpg" alt="Israeli Society of Emergency Surgery and Trauma annual meeting, 17 December 2026, Daniel Hotel, Herzliya" width="1600" height="1080">
   <header class="hero">
-    <div class="eyebrow">Israeli Society of Emergency Surgery and Trauma · 17 December 2026 · Herzliya</div>
+    <div class="eyebrow">Israeli Society of Emergency Surgery and Trauma · 17 December 2026 · Daniel Hotel, Herzliya</div>
     <p class="who"><b>Tomer Talmy, MD, MBA</b> · Division of Anesthesia, Intensive Care and Pain, Tel Aviv Sourasky University Medical Center</p>
   </header>
 
   <main class="talks">
     <article class="talk">
-      <div class="tag">Trauma and acute care airway</div>
-      <h2>ED or OR? Where to Intubate the Hemodynamically Unstable Patient</h2>
-      <div class="deck"><a class="btn primary" id="dl-talk" aria-disabled="true">Download slides (PDF)</a><span class="status" id="st-talk">Slides will be posted after the talk</span></div>
+      <div class="tag">Session 1 · Advanced airway management in the hospital</div>
+      <h2>The critically ill trauma patient: when should we intubate?</h2>
+      <div class="deck"><a class="btn primary" id="dl-talk" aria-disabled="true">Download slides (PDF)</a><a class="btn ghost" id="view-talk" aria-disabled="true" target="_blank" rel="noopener">View online</a><span class="status" id="st-talk">Slides will be posted after the talk</span></div>
     </article>
   </main>
 
@@ -94,7 +96,8 @@ for(const [k,path] of Object.entries(CONFIG.decks)){
   fetch(path,{method:"HEAD"}).then(r=>{
     if(!r.ok)return;
     a.removeAttribute("aria-disabled");st.textContent="Final slides available";st.classList.add("ready");
-    a.href=path;a.setAttribute("download","");
+    a.href=path;a.setAttribute("download","Talmy_When_should_we_intubate.pdf");
+    const v=document.getElementById("view-"+k);if(v){v.href=path;v.removeAttribute("aria-disabled");}
   }).catch(()=>{});
 }
 </script>
